@@ -31,6 +31,25 @@ PhysioNet Computing in Cardiology Challenge 2019의 ICU 시계열 데이터를 �
 
 ## 빠른 시작
 
+### 대시보드와 실제 모델 세 개 실행
+
+Docker Desktop 또는 Docker Engine과 Compose v2를 실행한 뒤, 이 브랜치를 받은 폴더에서 아래 명령을 실행합니다.
+
+```bash
+docker compose up
+```
+
+세 모델이 준비되면 [대시보드](http://localhost:8501)에서 환자 PSV를 업로드합니다. Python 설치, 모델 파일 복사, 환경 변수 설정은 필요 없습니다. 첫 빌드에는 인터넷이 필요합니다. CPU용 라이브러리를 설치하고, SHAP에 쓰는 공개 개발 데이터 12건을 [PhysioNet Challenge 2019 v1.0.0](https://physionet.org/content/challenge-2019/1.0.0/)에서 받아 체크섬을 확인합니다. 이후 같은 이미지로 재실행할 때는 빌드 캐시를 사용합니다.
+
+| 서비스 | 로컬 주소 |
+|---|---|
+| 대시보드 | http://localhost:8501 |
+| GRU API | http://localhost:8000/docs |
+| LSTM API | http://localhost:8001/docs |
+| 앙상블 API | http://localhost:8002/docs |
+
+상태 확인은 `docker compose ps`, 종료는 `docker compose down`을 사용합니다. 기존 서버가 포트를 사용 중이면 해당 서버를 종료하거나 저장소 루트의 `.env`에서 `GRU_PORT`, `LSTM_PORT`, `ENSEMBLE_PORT`, `DASHBOARD_PORT`를 변경합니다. 각 API의 `/health`에서 `model_loaded: true`, `mock_mode: false`를 확인할 수 있습니다.
+
 ### 1. 로컬 개발 환경
 
 ```bash
@@ -52,17 +71,6 @@ uv run ruff check .
 uv run ruff format --check .
 uv run pytest
 ```
-
-### 3. 개발용 서비스 실행
-
-```bash
-docker compose up --build
-```
-
-- API 문서: <http://localhost:8000/docs>
-- 대시보드: <http://localhost:8501>
-
-초기 뼈대는 `SEWS_USE_MOCK_MODEL=true`로 실행됩니다. 이는 프론트엔드와 백엔드 통합용 가짜 예측이며 실제 모델 결과가 아닙니다. 학습된 모델을 연결한 뒤 반드시 `false`로 변경합니다.
 
 ## 데이터 배치
 
@@ -131,3 +139,7 @@ v2 + Platt 선택 이후에는 [최종 학습·test 평가 Colab 노트북](http
 ```
 
 API는 아직 Mock 예측 경로를 사용합니다. 학습 산출물의 실제 API 연결과 임상 적용 검증은 별도 단계입니다.
+
+### 환자 기록 분석
+
+`Start-ICU-SEWS.cmd`를 실행한 뒤 환자별 PSV 또는 CSV 파일을 업로드하고 세 모델 계산을 시작합니다. 계산 후 환자 상세에서 시간별 위험도와 경보 전환, 여섯 생체신호의 최근 24시간 추이를 확인할 수 있습니다.

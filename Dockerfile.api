@@ -1,12 +1,20 @@
-FROM python:3.10-slim
-
+FROM python:3.11-slim
 WORKDIR /app
-COPY pyproject.toml README.md ./
-COPY src ./src
-COPY configs ./configs
-COPY artifacts ./artifacts
-
-RUN pip install --no-cache-dir .
-
+ENV PYTHONPATH=/app/src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 ca-certificates && rm -rf /var/lib/apt/lists/*
+RUN pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu torch==2.5.1
+RUN pip install --no-cache-dir fastapi==0.115.14 'pydantic>=2.9,<3' uvicorn==0.34.3 numpy==2.2.6 pandas==2.3.3 scipy==1.15.3 scikit-learn==1.7.2 shap==0.49.1 lightgbm==4.6.0
+COPY deploy/shap_references.json deploy/
+COPY scripts/fetch_shap_background.py scripts/
+RUN python scripts/fetch_shap_background.py
+COPY deploy/models deploy/models
+COPY deploy/preprocess deploy/preprocess
+COPY src/icu_sews/api src/icu_sews/api
+COPY src/icu_sews/features src/icu_sews/features
+COPY src/icu_sews/models src/icu_sews/models
+COPY src/icu_sews/__init__.py src/icu_sews/
+COPY src/sews_batch src/sews_batch
+COPY data/src data/src
+COPY scripts scripts
 EXPOSE 8000
-CMD ["uvicorn", "icu_sews.api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["python","-m","uvicorn","--app-dir","scripts","serve_monitoring_gru:app","--host","0.0.0.0","--port","8000"]

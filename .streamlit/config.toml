@@ -1,0 +1,7 @@
+[theme.light]
+dataframeHeaderBackgroundColor = "#daeee3"
+dataframeBorderColor = "#bedacb"
+
+[theme.dark]
+dataframeHeaderBackgroundColor = "#244235"
+dataframeBorderColor = "#426451"

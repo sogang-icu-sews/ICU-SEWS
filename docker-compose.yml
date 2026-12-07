@@ -1,31 +1,53 @@
+x-api: &api
+  image: icu-sews-api:local
+  pull_policy: never
+  healthcheck:
+    test: ["CMD", "python", "-c", "import json,sys,urllib.request; h=json.load(urllib.request.urlopen('http://localhost:8000/health')); sys.exit(0 if h['status']=='ok' and h['model_loaded'] and not h['mock_mode'] else 1)"]
+    interval: 10s
+    timeout: 5s
+    start_period: 45s
+    retries: 6
+
+x-api-env: &api-env
+  SEWS_USE_MOCK_MODEL: 'false'
+  SEWS_PREPROCESS_DIR: /app/deploy/preprocess
+
 services:
-  api:
+  gru:
+    <<: *api
     build:
       context: .
       dockerfile: Dockerfile.api
+    pull_policy: build
     environment:
-      SEWS_USE_MOCK_MODEL: ${SEWS_USE_MOCK_MODEL:-true}
-      SEWS_MODEL_DIR: /app/artifacts
-      MLFLOW_TRACKING_URI: file:/app/mlruns
-    ports:
-      - "8000:8000"
-    volumes:
-      - ./artifacts:/app/artifacts:ro
-      - ./mlruns:/app/mlruns
-    healthcheck:
-      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
-      interval: 10s
-      timeout: 3s
-      retries: 5
-
+      <<: *api-env
+      SEWS_MODEL_TYPE: gru
+      SEWS_MODEL_DIR: /app/deploy/models/gru_v2_platt_final
+    ports: ["127.0.0.1:${GRU_PORT:-8000}:8000"]
+  lstm:
+    <<: *api
+    environment:
+      <<: *api-env
+      SEWS_MODEL_TYPE: lstm
+      SEWS_MODEL_DIR: /app/deploy/models/ens_v1
+    ports: ["127.0.0.1:${LSTM_PORT:-8001}:8000"]
+  ensemble:
+    <<: *api
+    environment:
+      <<: *api-env
+      SEWS_MODEL_TYPE: ensemble
+      SEWS_MODEL_DIR: /app/deploy/models/ens_v1
+    ports: ["127.0.0.1:${ENSEMBLE_PORT:-8002}:8000"]
   dashboard:
     build:
       context: .
       dockerfile: Dockerfile.dashboard
     environment:
-      SEWS_API_URL: http://api:8000
-    ports:
-      - "8501:8501"
+      SEWS_API_URL: http://gru:8000
+      SEWS_LSTM_API_URL: http://lstm:8000
+      SEWS_ENSEMBLE_API_URL: http://ensemble:8000
+    ports: ["127.0.0.1:${DASHBOARD_PORT:-8501}:8501"]
     depends_on:
-      api:
-        condition: service_healthy
+      gru: {condition: service_healthy}
+      lstm: {condition: service_healthy}
+      ensemble: {condition: service_healthy}

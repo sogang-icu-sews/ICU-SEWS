@@ -2,3 +2,7 @@
 *.bat text eol=crlf
 *.cmd text eol=crlf
 *.ps1 text eol=crlf
+
+# Frozen manifests verify the exact artifact bytes on every platform.
+deploy/models/** -text
+deploy/preprocess/** -text

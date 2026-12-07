@@ -1,0 +1,17 @@
+{
+  "identity": "a6cea91ab52631c9c4809fb32422e79a1f06dd24bd9b81cb4e020e37fa4086ed",
+  "fold": 4,
+  "params": {
+    "hidden": 64,
+    "layers": 2,
+    "dropout": 0.07800932022121826,
+    "lr": 0.00016998978382700775,
+    "batch": 256,
+    "pos_weight": "sqrt"
+  },
+  "epochs": 3,
+  "train_rows": 1052323,
+  "seconds": 96.6,
+  "model_sha256": "fdbed5e92b4772b6513640dd9784cc38bfff030f4276516cbfb9ed66f1b7801c",
+  "pred_sha256": "66851f90346d901ce1531566b70cd96dd5040a70e43cfb074f4411820a699fd8"
+}

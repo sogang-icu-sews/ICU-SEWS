@@ -1,0 +1,61 @@
+{
+  "identity": {
+    "plan": {
+      "seed": 42,
+      "epochs": 3,
+      "epoch_reason": "Median of v2 development best epochs [2,2,3,3,3]; fixed before test",
+      "batch_size": 128,
+      "learning_rate": 0.0003,
+      "hidden_size": 64,
+      "num_layers": 1,
+      "dropout": 0.2,
+      "pos_weight": true,
+      "held_out_dev_fold": 4,
+      "calibration": "unweighted Platt on clipped logit(p), clip=1e-7",
+      "policy": "patient_false_alarm10",
+      "target_false_alarm_rate": 0.1,
+      "alarm_rule": "p_calibrated >= threshold at every hour; no cooldown"
+    },
+    "data": {
+      "data/seq_values.npy": "30a321bcbc080363e89e8136a1dcaab97624473a4a44e8093788eebdd311d0bb",
+      "data/seq_row_start.npy": "73d77655854b4475832b2473f21567da623a0c2d7ac9347cad7637698af812a6",
+      "data/eval_meta.parquet": "48809aec1308fecf165715a6c52e6f4c5ce78664accc07c45228c4df7e27f38c",
+      "data/gru_static.parquet": "6111d9e5f6b793b0d6da4b630f73deea5e1bf022c77e390b71b279b84b5baa47",
+      "artifacts/feature_registry.json": "d1087da1dc7d7a7bb077b623221ae99c7a34d9c257b4de7287dc5975e814448e",
+      "artifacts/gru_preparation_complete.json": "28a3fb1c8418377fe5f72bfedfa143e771f7df42c1bb063efb688554ce8f7103",
+      "artifacts/preprocess_config.json": "7a8dcf9a1c890801e71bf0946a7fae18b9299b6abefa3e63c82f1b997be1cb62",
+      "artifacts/seq_meta.json": "910afa6e20adc5b044139a3f162c84351fed44096090bc67d7aba04302fba869",
+      "artifacts/patient_split.csv": "57df31e07897c285f525e9f500730b940afffbc5820fd8a4b83b56e83f716daa",
+      "artifacts/preprocess_params/fold0.json": "69bba5f2f84ff064792142100eb107c7bf3718c4f98a2e3644df6abcf37d239f",
+      "artifacts/preprocess_params/fold1.json": "fe3abecb75adf8c399c9429d145fc58233eabc2b3f8a42a0ae14807afde0edb1",
+      "artifacts/preprocess_params/fold2.json": "423837a694c97edc80fb707d32a924478b3ff8141e60bbfd4677079506c7ed32",
+      "artifacts/preprocess_params/fold3.json": "a2c256752ccb8dd4380dfc8c2a6de23bebf5e48bf1593b4f217815e0ef3ee3f8",
+      "artifacts/preprocess_params/fold4.json": "2f1c1f6d6e190fe7bd5ef313d9f216407439173a01d039bad001c08068e497f4"
+    },
+    "code": {
+      "final_gru.py": "836b563f02c775eea68953dc3a3a709c4ff8df06828dd5c139f4b28efac1fe5c",
+      "train_gru.py": "76e2d224f2a71d9eb5f70162451026c0808e27e4d152a771bc790e779635d31b",
+      "gru.py": "bf93d11bfdcefcc6171fe067b91bb35b9e18fa6ed67f940e6ef7bf73a9871808",
+      "compare_gru.py": "a416e869016cd6eedb6469e05ac0d3de9ea064d9b25621314fb7c76107979be3",
+      "sews_eval.py": "c039f6e011088d8102823a230ec0536dd24c86bc23bf783cd17e0e3c3709df5f"
+    },
+    "versions": {
+      "torch": "2.8.0+cu126",
+      "numpy": "2.2.6",
+      "pandas": "2.3.3",
+      "scikit-learn": "1.7.2",
+      "scipy": "1.15.3",
+      "matplotlib": "3.10.7"
+    }
+  },
+  "artifacts": {
+    "final.pt": "9c740ece0137b860d99d62f69c372ea004aa68a27d16143d6bb3b56b7e879923",
+    "preprocessing.json": "86d0b49de75a8affeb1fe10671c992862f4f05ea5ad74ae808bc85cbb4584bfd",
+    "platt.json": "68a66f2c68570e473c7314c54a300348ddd4ad7a8819b1b74550267da09fef7c",
+    "threshold.json": "28b456dd08d93199d3ec1d4d86efd530feb77b0e111364b3f5a9b81f90bd4636",
+    "patient_roles.csv": "13a2db433d4eb28f0ce0123f4f998e210a78e41a2586ad4b13e9277a5ea74ec2",
+    "history.json": "66b2657c20f61c2c536ad4af8d1d0f1d4921f6669debee114efcd388919adf98",
+    "development_summary.json": "6b2faefc42dce0cd808ef8faad09bb46dd60211be736b4022457cf9c25275c48"
+  },
+  "test_evaluated": false
+}
