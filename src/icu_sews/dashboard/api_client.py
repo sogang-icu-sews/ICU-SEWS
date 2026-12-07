@@ -8,7 +8,12 @@ from typing import Any
 
 import httpx
 
-API_URL = os.getenv("SEWS_API_URL", "http://localhost:8000").rstrip("/")
+API_URL = os.getenv("SEWS_API_URL", "http://127.0.0.1:8000").rstrip("/")
+MODEL_URLS = {
+    "GRU": API_URL,
+    "LSTM": os.getenv("SEWS_LSTM_API_URL", "http://127.0.0.1:8001").rstrip("/"),
+    "앙상블": os.getenv("SEWS_ENSEMBLE_API_URL", "http://127.0.0.1:8002").rstrip("/"),
+}
 HEALTH_TIMEOUT = 5.0
 PREDICT_TIMEOUT = 10.0
 
@@ -17,17 +22,20 @@ def _request_json(
     method: str,
     path: str,
     *,
+    model: str = "GRU",
     payload: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Request JSON with bounded retries for transient connection/server failures."""
     timeout = HEALTH_TIMEOUT if path == "/health" else PREDICT_TIMEOUT
     last_error: Exception | None = None
 
+    if path == "/predict_batch":
+        timeout = 120.0
     for attempt in range(2):
         try:
             response = httpx.request(
                 method,
-                f"{API_URL}{path}",
+                f"{MODEL_URLS[model]}{path}",
                 json=payload,
                 timeout=timeout,
             )
@@ -51,11 +59,15 @@ def _request_json(
     raise RuntimeError(f"{path} 요청이 완료되지 않았습니다.")
 
 
-def get_health() -> dict[str, Any]:
+def get_health(model: str = "GRU") -> dict[str, Any]:
     """Read API readiness information."""
-    return _request_json("GET", "/health")
+    return _request_json("GET", "/health", model=model)
 
 
-def predict(payload: dict[str, Any]) -> dict[str, Any]:
+def predict(payload: dict[str, Any], model: str = "GRU") -> dict[str, Any]:
     """Request one patient prediction."""
-    return _request_json("POST", "/predict", payload=payload)
+    return _request_json("POST", "/predict", model=model, payload=payload)
+
+
+def predict_batch(windows, model):
+    return _request_json("POST", "/predict_batch", model=model, payload={"patients": windows})

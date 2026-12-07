@@ -1,0 +1,7 @@
+{
+  "slope": 0.6775131370232681,
+  "intercept": -3.510845345518471,
+  "clip": 1e-07,
+  "formula": "sigmoid(slope * logit(clip(p_raw, clip, 1-clip)) + intercept)",
+  "baseline_probability": 0.017842616885900497
+}

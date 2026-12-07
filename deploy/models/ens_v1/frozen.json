@@ -1,0 +1,85 @@
+{
+  "run": "ens_v1",
+  "smoke": false,
+  "oof": "1188cf34a0a4bc231bcc5965d50e0c1a0651db6f48633a8e2b192f9b4432569e",
+  "weights": {
+    "equal": {
+      "lgbm": 0.3333333333333333,
+      "lstm": 0.3333333333333333,
+      "gru": 0.3333333333333333
+    },
+    "optuna": {
+      "lgbm": 0.3828523655040665,
+      "lstm": 0.32672973567446817,
+      "gru": 0.2904178988214654
+    },
+    "optuna_fold0to3_oof_score": 0.08717463423348264
+  },
+  "platt": {
+    "LightGBM": {
+      "slope": 1.088322050019728,
+      "intercept": 0.25890317694924836
+    },
+    "LSTM": {
+      "slope": 0.8598864468078136,
+      "intercept": -2.0772693706419316
+    },
+    "GRU": {
+      "slope": 0.8087633458845344,
+      "intercept": -2.207886390156768
+    },
+    "앙상블 (같은 가중치)": {
+      "slope": 0.9932629578967966,
+      "intercept": -1.2354375224152803
+    },
+    "앙상블 (Optuna 가중치)": {
+      "slope": 1.0102630273754705,
+      "intercept": -1.1036241689718744
+    }
+  },
+  "threshold": {
+    "LightGBM": 0.07935754347536418,
+    "LSTM": 0.08222697040410064,
+    "GRU": 0.08324651108275768,
+    "앙상블 (같은 가중치)": 0.0792300271599464,
+    "앙상블 (Optuna 가중치)": 0.0791695070145906
+  },
+  "settings": {
+    "objective": "AUPRC",
+    "seed": 42,
+    "rows": {
+      "tune_train": "4af55d5f88b0da3c1f545cb0942b9e219ca325895750087a2a3719c66175a1d2",
+      "tune_val": "64efbdc70634878becefc18e7b1f5881784d8ba3af18ebbedd3f62666d42e6e2",
+      "train": "8d860dc8e1e5ba501182310074b91e7f6f477298b70dc4e766de7d9f1dfb2cb8",
+      "cal": "00d03f6588b47a4050f838082d11a6e17f6688151227a235dfd4e2a9d3d72f01",
+      "thr": "5b36854c9df117bbc396681df2047a9aec97bc8d95a29c70800ec4d04f61fcf2",
+      "test": "a1f10372f6132da43e80cb776b10f06e1a6a0b45a8987e325f213ec45f0c4318"
+    },
+    "versions": {
+      "python": "3.13.16",
+      "torch": "2.14.1+cu130",
+      "lightgbm": "4.6.0",
+      "optuna": "5.1.0",
+      "numpy": "2.4.6",
+      "pandas": "2.2.3",
+      "repo_commit": "d786e947d56bda54932d67ad90d3b8d252ec47c8"
+    }
+  },
+  "files": {
+    "ensemble_weights.json": "19d73258b5870e5bf612e985b7ecc90566ebfe1189af22dee8b5a04a180c1304",
+    "platt.json": "875d8ae35c8ce1101fbf669cccd12be9dec316ec4f0db06eb72bd12968d69561",
+    "thresholds.json": "a87599f9ffa32188eb6d918d7d253cbecfa47cc5a4dfc81878b66038edca9147",
+    "validation_threshold_group.csv": "9cf1edf4392a643f992f11437f45850e3acdd34fb1e01cf41bf9911e8890d22e",
+    "cv_weights.json": "ba50f6fa45b86662682a683f68fca33314fd6119071af1861856f6b2b394b362",
+    "cv5_summary.csv": "583f0163682ea61367d00ac1f91fdc3465decec7d09ffe692f5d4f356010d26a",
+    "cv5_by_fold.csv": "84430e36057c7be36173259d067f98bc721b06325406da48ea49cc1b76ec0783",
+    "row_roles.parquet": "956655d8125e322320c52431491dd8e811cd4a41ba54def1dc16f7c99bf56eea",
+    "oof/lgbm_fold4.json": "2ec130973f62c52abf619105dc6c73de7aa5a8d1e375a04009ce2e338ce704c5",
+    "oof/lstm_fold4.json": "444a98f01d3ef168f02473268cff54f229e615987197aef5d3358182b7c9519d",
+    "oof/gru_fold4.json": "e34ea85143eb9ecbafd74661af06e0a176cedf25b36be1b4d358776a226fe478",
+    "oof/lgbm_fold4.txt": "394022e7bd3d52a9e51b4eddbaffba7498f2a62ba2a9ed851ea529ece6505184",
+    "oof/lstm_fold4.pt": "a0096ecc4cd6927f4a78a6948d93e3e4ecace4179e93813aad28ee8f110ca7f5",
+    "oof/gru_fold4.pt": "fdbed5e92b4772b6513640dd9784cc38bfff030f4276516cbfb9ed66f1b7801c"
+  },
+  "test_evaluated": false
+}

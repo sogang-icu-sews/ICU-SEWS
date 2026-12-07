@@ -1,0 +1,19 @@
+{
+  "identity": "4711d4a2e5456344497cc311e8a09913e1bf55da7cfc8499e0b8aee0e2a14108",
+  "fold": 4,
+  "params": {
+    "learning_rate": 0.020845787597337354,
+    "num_leaves": 31,
+    "min_data_in_leaf": 1681,
+    "feature_fraction": 0.6418949898476181,
+    "bagging_fraction": 0.5339169356691498,
+    "lambda_l1": 4.750482074204248,
+    "lambda_l2": 0.062205484067141256,
+    "pos_weight": "none"
+  },
+  "best_iteration": 215,
+  "train_rows": 1052323,
+  "seconds": 83.0,
+  "model_sha256": "394022e7bd3d52a9e51b4eddbaffba7498f2a62ba2a9ed851ea529ece6505184",
+  "pred_sha256": "de92ee03c1908828f2561f6e7d30ba27cd84d06b4ed06103eb02c28f8901a5a6"
+}

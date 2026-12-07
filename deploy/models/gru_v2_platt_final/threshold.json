@@ -1,0 +1,7 @@
+{
+  "policy": "patient_false_alarm10",
+  "threshold": 0.08541464768866672,
+  "target_false_alarm_rate": 0.1,
+  "comparison": ">=",
+  "cooldown_hours": 0
+}

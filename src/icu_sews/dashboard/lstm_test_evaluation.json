@@ -1,0 +1,160 @@
+{
+  "model_version": "ens_v1 \u00b7 fold 4 \u00b7 LSTM",
+  "patients": 6051,
+  "hours": 233321,
+  "positive_hours": 4193,
+  "methods": {
+    "raw": {
+      "metrics": {
+        "rows": 233321,
+        "prevalence": 0.017970949893065778,
+        "mean_prediction": 0.08764386951963797,
+        "AUROC": 0.7799797793916055,
+        "AUPRC": 0.07391093455870107,
+        "Brier": 0.029635196002887675,
+        "baseline_Brier": 0.017647994853006697,
+        "Brier_skill": -0.6792387038711492,
+        "log_loss": 0.13006852287060205,
+        "ECE_10_equal_width": 0.0696729196265722
+      },
+      "bins": [
+        {
+          "bin": 0,
+          "mean_prediction": 0.008273556275804216,
+          "observed_rate": 0.0016285946942099173,
+          "rows": 23333
+        },
+        {
+          "bin": 1,
+          "mean_prediction": 0.013859342757863779,
+          "observed_rate": 0.0037716440939482257,
+          "rows": 23332
+        },
+        {
+          "bin": 2,
+          "mean_prediction": 0.020102245590481738,
+          "observed_rate": 0.003685924909994857,
+          "rows": 23332
+        },
+        {
+          "bin": 3,
+          "mean_prediction": 0.02809756998191148,
+          "observed_rate": 0.006086062060689183,
+          "rows": 23332
+        },
+        {
+          "bin": 4,
+          "mean_prediction": 0.03871079190103626,
+          "observed_rate": 0.009429110234870563,
+          "rows": 23332
+        },
+        {
+          "bin": 5,
+          "mean_prediction": 0.052533930402102844,
+          "observed_rate": 0.012214983713355049,
+          "rows": 23332
+        },
+        {
+          "bin": 6,
+          "mean_prediction": 0.07146949128588043,
+          "observed_rate": 0.015815189439396537,
+          "rows": 23332
+        },
+        {
+          "bin": 7,
+          "mean_prediction": 0.10424924827824729,
+          "observed_rate": 0.022029830276015773,
+          "rows": 23332
+        },
+        {
+          "bin": 8,
+          "mean_prediction": 0.1737784705845361,
+          "observed_rate": 0.030858906223212756,
+          "rows": 23332
+        },
+        {
+          "bin": 9,
+          "mean_prediction": 0.36536744991775627,
+          "observed_rate": 0.07418995371164067,
+          "rows": 23332
+        }
+      ]
+    },
+    "platt": {
+      "metrics": {
+        "rows": 233321,
+        "prevalence": 0.017970949893065778,
+        "mean_prediction": 0.017376742613441232,
+        "AUROC": 0.7799797793916055,
+        "AUPRC": 0.07391093455870107,
+        "Brier": 0.017143950889750056,
+        "baseline_Brier": 0.017647994853006697,
+        "Brier_skill": 0.028560976329317422,
+        "log_loss": 0.08017916716554654,
+        "ECE_10_equal_width": 0.0009149003956337624
+      },
+      "bins": [
+        {
+          "bin": 0,
+          "mean_prediction": 0.0020336431705311854,
+          "observed_rate": 0.0016285946942099173,
+          "rows": 23333
+        },
+        {
+          "bin": 1,
+          "mean_prediction": 0.003187701007949681,
+          "observed_rate": 0.0037716440939482257,
+          "rows": 23332
+        },
+        {
+          "bin": 2,
+          "mean_prediction": 0.004408519693597903,
+          "observed_rate": 0.003685924909994857,
+          "rows": 23332
+        },
+        {
+          "bin": 3,
+          "mean_prediction": 0.005912710235820791,
+          "observed_rate": 0.006086062060689183,
+          "rows": 23332
+        },
+        {
+          "bin": 4,
+          "mean_prediction": 0.007847714636711196,
+          "observed_rate": 0.009429110234870563,
+          "rows": 23332
+        },
+        {
+          "bin": 5,
+          "mean_prediction": 0.01030732114344878,
+          "observed_rate": 0.012214983713355049,
+          "rows": 23332
+        },
+        {
+          "bin": 6,
+          "mean_prediction": 0.013621742930557887,
+          "observed_rate": 0.015815189439396537,
+          "rows": 23332
+        },
+        {
+          "bin": 7,
+          "mean_prediction": 0.019332178795652924,
+          "observed_rate": 0.022029830276015773,
+          "rows": 23332
+        },
+        {
+          "bin": 8,
+          "mean_prediction": 0.03182644721495888,
+          "observed_rate": 0.030858906223212756,
+          "rows": 23332
+        },
+        {
+          "bin": 9,
+          "mean_prediction": 0.07529010490416485,
+          "observed_rate": 0.07418995371164067,
+          "rows": 23332
+        }
+      ]
+    }
+  }
+}

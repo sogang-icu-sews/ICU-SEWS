@@ -42,3 +42,7 @@ results/
 *.pt
 *.pth
 training.zip
+/data/ward/
+
+!deploy/models/**/*.pt
+/deploy/shap_background.json

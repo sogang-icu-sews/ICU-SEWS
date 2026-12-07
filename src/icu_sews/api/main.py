@@ -11,6 +11,8 @@ from starlette.responses import Response
 
 from icu_sews.api.schemas import HealthResponse, PredictionRequest, PredictionResponse
 from icu_sews.api.service import InvalidModelInputError, PredictorService
+from sews_batch import batch_router
+from sews_batch.clinical import ClinicalPrediction, ClinicalRequest, score_window
 
 logger = logging.getLogger("uvicorn.error")
 
@@ -82,14 +84,7 @@ def health(request: Request) -> HealthResponse:
     )
 
 
-@app.post(
-    "/predict",
-    response_model=PredictionResponse,
-    responses={
-        503: {"description": "Model unavailable or prediction failed"},
-    },
-)
-def predict(payload: PredictionRequest, request: Request) -> PredictionResponse:
+def base_predict(payload: PredictionRequest, request: Request) -> PredictionResponse:
     """환자 한 명의 관측값으로 예측 결과를 반환한다."""
     predictor: PredictorService = request.app.state.predictor
 
@@ -115,3 +110,17 @@ def predict(payload: PredictionRequest, request: Request) -> PredictionResponse:
 
     except RuntimeError as error:
         raise HTTPException(status_code=503, detail=str(error)) from error
+
+
+@app.post(
+    "/predict",
+    response_model=ClinicalPrediction,
+    responses={503: {"description": "Model unavailable or prediction failed"}},
+)
+def predict(payload: ClinicalRequest, request: Request) -> ClinicalPrediction:
+    """Predict one patient's sepsis risk."""
+    result = base_predict(payload, request)
+    return ClinicalPrediction(**result.model_dump(), sofa_score=score_window(payload))
+
+
+app.include_router(batch_router(predict, ClinicalPrediction))
