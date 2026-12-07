@@ -13,9 +13,10 @@ import numpy as np
 import pandas as pd
 import shap
 import torch
+from scipy.special import expit, logit
+
 from icu_sews.api.gru_loader import load_gru_bundle
 from icu_sews.api.gru_predictor import GruPredictor
-from scipy.special import expit, logit
 
 ROOT = Path(__file__).resolve().parents[1]
 FOLDER = ROOT / "artifacts/monitoring"

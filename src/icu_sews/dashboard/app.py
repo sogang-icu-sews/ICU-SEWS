@@ -15,8 +15,8 @@ import streamlit as st
 from icu_sews.dashboard.explanations import fetch_last_explanation
 from icu_sews.dashboard.monitoring import (
     MODELS,
-    fetch_model_history,
     fetch_batch_histories,
+    fetch_model_history,
     read_observations,
 )
 
@@ -593,7 +593,8 @@ def shap_waterfall(values, names, base, prediction):
     )
     st.markdown("**SHAP Waterfall Plot**")
     st.caption(
-        "배경 평균에서 출발해 각 변수의 기여도(%p)를 더하거나 빼면 선택 시점의 보정 위험도가 됩니다."
+        "배경 평균에서 출발해 각 변수의 기여도(%p)를 더하거나 빼면 "
+        "선택 시점의 보정 위험도가 됩니다."
     )
     chart(
         fig,

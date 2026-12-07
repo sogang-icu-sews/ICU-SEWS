@@ -17,13 +17,13 @@ dependencies = [
   "numpy>=1.26,<3.0",
   "pandas>=2.2,<3.0",
   "plotly>=5.24,<7.0",
-  "pyarrow>=17,<22",
+  "pyarrow==20.0.0",
   "pydantic>=2.9,<3.0",
   "pyyaml>=6.0,<7.0",
   "scikit-learn>=1.5,<2.0",
   "shap>=0.46,<1.0",
   "streamlit>=1.39,<2.0",
-  "torch>=2.4,<3.0",
+  "torch==2.8.0",
   "uvicorn[standard]>=0.30,<1.0",
   "xgboost>=2.1,<4.0",
 ]
@@ -34,6 +34,14 @@ dev = [
   "pytest-cov>=5.0,<8.0",
   "ruff>=0.7,<1.0",
 ]
+# 데이터 파트 스크립트(data/eda, data/preprocess, data/models) 실행용: uv sync --group data
+data = [
+  "lightgbm>=4.0,<5.0",
+  "matplotlib>=3.8,<4.0",
+  "scipy>=1.11,<2.0",
+  "statsmodels>=0.14,<1.0",
+  "tqdm>=4.66,<5.0",
+]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/icu_sews", "src/sews_batch"]
@@ -41,7 +49,7 @@ packages = ["src/icu_sews", "src/sews_batch"]
 [tool.pytest.ini_options]
 addopts = "-ra --strict-markers"
 testpaths = ["tests"]
-pythonpath = ["src"]
+pythonpath = ["src", "data/src"]  # data/src: 데이터 파트 모듈 (sews_*.py)
 
 [tool.ruff]
 line-length = 100
@@ -53,3 +61,16 @@ select = ["E", "F", "I", "B", "UP"]
 
 [tool.ruff.format]
 quote-style = "double"
+# Published data and frozen GRU runs hash these exact sources (LF-normalized).
+# Keep their released bytes; see docs/PUBLISHED_MODULE_COMPATIBILITY.md.
+exclude = ["data/src/sews_features.py", "data/src/sews_preprocess.py", "data/src/sews_eval.py"]
+
+[tool.ruff.lint.per-file-ignores]
+# 데이터 파트: 노트북 셀을 그대로 옮긴 스크립트. 셀마다 import가 있고(E402) 셀 단독 실행을 위해
+# 다시 import하며(F811), 한국어 해석 주석과 표가 길다(E501). 결과 재현을 위해 셀 코드는 유지한다.
+"data/eda/*.py" = ["E402", "F811", "E501"]
+"data/preprocess/*.py" = ["E402", "F811", "E501"]
+# Only line length is exempt; all other lint checks still apply to frozen modules.
+"data/src/sews_features.py" = ["E501"]
+"data/src/sews_preprocess.py" = ["E501"]
+"data/src/sews_eval.py" = ["E501"]

@@ -1,18 +1,18 @@
 """Serve one real monitoring model with single, batch and SHAP endpoints."""
 
 import json
-from pathlib import Path
 from functools import lru_cache
+from pathlib import Path
 from threading import Lock
 
 import torch
 from explain_monitoring_gru import explain, reference_windows
-from sews_batch import batch_router
-from sews_batch.clinical import ClinicalPrediction, ClinicalRequest, score_window
 from fastapi import FastAPI, HTTPException, Request
 
-from icu_sews.api.main import health, lifespan, log_requests, base_predict
+from icu_sews.api.main import base_predict, health, lifespan, log_requests
 from icu_sews.api.schemas import HealthResponse, PredictionRequest
+from sews_batch import batch_router
+from sews_batch.clinical import ClinicalPrediction, ClinicalRequest, score_window
 
 background = lru_cache(maxsize=1)(reference_windows)
 explain_lock = Lock()
