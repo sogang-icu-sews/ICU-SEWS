@@ -1,6 +1,8 @@
 """Real tiny CPU fits plus membership, preservation and resume regression checks."""
 
+import ast
 import json
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -196,3 +198,44 @@ def test_colab_cells_compile_and_test_defaults_off():
             compile(source, "<ensemble-v2-colab>", "exec")
             sources.append(source)
     assert "OPEN_REUSED_TEST = False" in "\n".join(sources)
+
+
+def test_colab_input_discovery_requires_complete_unambiguous_root(tmp_path):
+    notebook = T.read_json(T.REPO / "notebooks/ICU_SEWS_Ensemble_V2.ipynb")
+    source = next(
+        "".join(c["source"])
+        for c in notebook["cells"]
+        if "def resolve_source(" in "".join(c["source"])
+    )
+    definition = next(
+        n
+        for n in ast.parse(source).body
+        if isinstance(n, ast.FunctionDef) and n.name == "resolve_source"
+    )
+    namespace = {"Path": Path}
+    exec(compile(ast.Module(body=[definition], type_ignores=[]), "<resolver>", "exec"), namespace)
+    resolve = namespace["resolve_source"]
+    required = ["data/seq_values.npy", "data/features.parquet", "artifacts/seq_meta.json"]
+    drive = tmp_path / "drive"
+    requested = drive / "capston"
+    prepared = drive / "SEWS_GRU/prepared"
+    for name in required[:-1]:
+        path = prepared / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.touch()
+    with pytest.raises(FileNotFoundError, match="필수 입력"):
+        resolve(requested, drive, required)
+    final = prepared / required[-1]
+    final.parent.mkdir(parents=True)
+    final.touch()
+    assert resolve(requested, drive, required) == prepared
+    other = drive / "another"
+    for name in required:
+        path = other / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.touch()
+    with pytest.raises(ValueError, match="여러 개"):
+        resolve(requested, drive, required)
+    assert resolve(other, drive, required) == other
+    with pytest.raises(FileNotFoundError, match="연결되지"):
+        resolve(requested, tmp_path / "unmounted", required)

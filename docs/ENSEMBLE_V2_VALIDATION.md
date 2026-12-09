@@ -61,6 +61,9 @@ fold 4의 보정·임계값 결과도 설정을 반복 선택하는 검증 점�
 1. 노트북을 열고 T4 GPU 런타임을 선택한다.
 2. `SOURCE_ROOT`에 기존 전처리 산출물의 `data/`, `artifacts/`가 있는 경로를 지정한다.
    기본값은 `/content/drive/MyDrive/capston`이다.
+   해당 폴더에 입력이 없으면 `SEWS_GRU/prepared` 등 Drive 상위 폴더를 탐색한다.
+   완전한 입력 폴더가 하나일 때만 자동 선택한다. 여러 개라면 직접 `SOURCE_ROOT`를 지정한다.
+   GRU 전용 prepared에 `features.parquet`가 없다면 원래 앙상블용 피처 테이블이 추가로 필요하다.
 3. `RUN_NAME='ens_v2_validation'`, `SMOKE=False`를 기본으로 위에서부터 실행한다.
    빠른 동작 점검이 필요하면 먼저 `SMOKE=True`로 실행한다. 표본 dev 환자만 사용하고
    결과는 `ens_v2_validation_smoke`에 저장하며 실제 test는 평가하지 않는다.
