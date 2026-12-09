@@ -1,0 +1,5 @@
+# Python 3.10. Install torch==2.8.0 from the cu126 index separately.
+-r requirements-gru-colab.txt
+lightgbm==4.6.0
+optuna==5.1.0
+matplotlib==3.10.7

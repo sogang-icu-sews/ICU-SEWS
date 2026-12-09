@@ -2,6 +2,19 @@
 
 이 문서는 “누가 어느 파일에서 무엇을 했고 다음에 무엇을 해야 하는지”를 추적하기 위한 기준 문서다. 새 파일을 추가하거나 책임이 바뀌면 같은 Pull Request에서 이 문서를 수정한다.
 
+## 앙상블 v2 검증 설계 수정 (2026-12-09)
+
+기존 ens_v1을 보존하는 새 학습 흐름은 [실행·검증 설계 안내](ENSEMBLE_V2_VALIDATION.md)를 따른다.
+
+| 파일 | 역할 | 다음 작업 | 담당 |
+|---|---|---|---|
+| `notebooks/ICU_SEWS_Ensemble_V2.ipynb` | Python 3.10 Colab 학습, 보정, 임계값, 선택 test | 새 실행 결과 확인 | 모델 담당 |
+| `scripts/train_ensemble_v2.py` | 독립 실행 진입점 | 노트북에서 실행 | 모델 담당 |
+| `src/icu_sews/models/ensemble_v2.py` | fold 4 격리, nested base 탐색, 가중치 학습, 결과 고정 | 개발 결과 검토 | 모델 담당 |
+| `src/icu_sews/models/ensemble_v2_engine.py` | 기존 3개 모델·전처리 창·탐색 범위 재사용 | GPU 학습 | 모델 담당 |
+| `requirements-ensemble-v2.txt` | Colab 학습 의존성 | 고정 환경 유지 | 모델 담당 |
+| `tests/test_ensemble_v2.py` | 환자 격리·재개·기존 결과 보호·test 잠금 검사 | CI 유지 | 모델 담당 |
+
 ## 공통·환경 파일
 
 | 파일 | 초기 작성 내용 | 다음 작업 | 담당 |
